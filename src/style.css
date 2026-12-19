@@ -1,0 +1,270 @@
+:root {
+  --bg: #05060f;
+  --glass: rgba(20, 26, 46, 0.5);
+  --glass-strong: rgba(20, 26, 46, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text: #e8ecf8;
+  --muted: rgba(232, 236, 248, 0.62);
+  --accent: #8fd3ff;
+  --accent-2: #ffd38a;
+  --radius: 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#app,
+#app canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none; /* OrbitControls owns pinch / two-finger gestures */
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover { background: rgba(255, 255, 255, 0.16); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); color: #0b1424; border-color: transparent; font-weight: 600; }
+button.primary:hover { background: #b4e2ff; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+  line-height: 1;
+}
+
+input[type='text'] {
+  font: inherit;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  min-width: 0;
+}
+
+/* --- panel ------------------------------------------------------------------- */
+.panel {
+  position: fixed;
+  top: 16px; left: 16px;
+  width: 320px;
+  max-height: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  transition: transform 0.3s ease, opacity 0.3s;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 4px 18px;
+}
+.panel-head h1 { margin: 0; font-size: 1rem; letter-spacing: 0.04em; font-weight: 650; }
+.panel-body {
+  overflow-y: auto;
+  padding: 6px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+.panel.collapsed .panel-body { display: none; }
+.drawer-toggle { display: none; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.seed-row input { flex: 1; }
+.hint { margin: -6px 0 0; color: var(--muted); font-size: 0.8rem; }
+.readout { margin: -4px 0 4px; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 4px 10px; font-size: 0.8rem; }
+
+.slider { display: flex; flex-direction: column; gap: 4px; }
+.slider-label { display: flex; justify-content: space-between; font-size: 0.85rem; }
+.slider-label output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.slider.big .slider-label { font-size: 0.95rem; font-weight: 600; }
+.slider.big .slider-label output { color: var(--accent-2); font-weight: 500; }
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 2px 0;
+}
+.slider.big input[type='range'] { height: 22px; }
+
+.toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.toggle { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 0.85rem; }
+.toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.advanced summary { cursor: pointer; color: var(--muted); margin-bottom: 8px; }
+.advanced[open] { display: flex; flex-direction: column; gap: 10px; }
+
+/* --- HUD ------------------------------------------------------------------------ */
+.hud-top {
+  position: fixed;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px 10px;
+  text-align: center;
+  z-index: 9;
+  max-width: calc(100% - 32px);
+}
+.planet-name {
+  background: transparent !important;
+  border: 0 !important;
+  text-align: center;
+  font-size: 1.35rem !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  width: 16ch;
+  max-width: 100%;
+  padding: 0 !important;
+}
+.stats { color: var(--muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hud-actions {
+  position: fixed;
+  right: 16px; bottom: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 9;
+}
+.hud-actions .icon-btn { width: 40px; height: 40px; }
+
+.toast {
+  position: fixed;
+  left: 50%; bottom: 24px;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--glass-strong);
+}
+.toast input { width: 260px; }
+.toast[hidden] { display: none; }
+
+.fps {
+  position: fixed;
+  right: 16px; top: 16px;
+  padding: 4px 10px;
+  font: 12px ui-monospace, monospace;
+  z-index: 9;
+}
+.fps[hidden] { display: none; }
+
+.tooltip {
+  position: fixed;
+  left: 0; top: 0;
+  pointer-events: none;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  z-index: 15;
+  background: var(--glass-strong);
+  border-radius: 10px;
+}
+.tooltip[hidden], .info-card[hidden] { display: none; }
+
+.info-card {
+  position: fixed;
+  right: 16px; bottom: 72px;
+  padding: 14px 18px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 12;
+  background: var(--glass-strong);
+}
+.info-card strong { font-size: 1rem; margin-bottom: 4px; }
+.info-card .close { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; }
+
+body.ui-hidden .panel,
+body.ui-hidden .hud-top,
+body.ui-hidden .hud-actions,
+body.ui-hidden .info-card,
+body.ui-hidden .tooltip { opacity: 0; pointer-events: none; visibility: hidden; }
+
+/* --- overlays ------------------------------------------------------------------ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 6, 15, 0.75);
+  z-index: 100;
+}
+.overlay[hidden] { display: none; }
+.overlay-card { max-width: 360px; padding: 24px; text-align: center; }
+.overlay-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.overlay-card p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+
+/* --- mobile: panel becomes a bottom drawer ------------------------------------- */
+@media (max-width: 720px) {
+  .panel {
+    top: auto; left: 8px; right: 8px; bottom: 8px;
+    width: auto;
+    max-height: 48vh;
+  }
+  .drawer-toggle { display: inline-grid; }
+  .hud-top { top: 8px; padding: 6px 12px; }
+  .planet-name { font-size: 1.1rem !important; }
+  .stats { font-size: 0.72rem; }
+  .hud-actions { top: 70px; bottom: auto; right: 8px; flex-direction: column; }
+  .hud-actions .icon-btn { width: 36px; height: 36px; }
+  .info-card { top: 70px; bottom: auto; left: 8px; right: auto; }
+  .tooltip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: none; }
+}
